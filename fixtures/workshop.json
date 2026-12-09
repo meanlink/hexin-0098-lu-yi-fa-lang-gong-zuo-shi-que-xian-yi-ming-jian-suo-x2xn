@@ -1,0 +1,39 @@
+{
+  "atelier": "南埠珐琅修复工作室",
+  "observed": "2032-04-09",
+  "references": [
+    {"suffix":"H","source_kind":"handbook","authority":"FIRING-LAB","published_year":2024},
+    {"suffix":"C","source_kind":"catalogue","authority":"OBJECT-ROOM","published_year":2026}
+  ],
+  "specimens": [
+    {
+      "plate":"PLATE-PIN-17","image_ref":"SCOPE-A17","firing_batch":"KILN-APR16",
+      "defect":"PIN","depth_microns":42,"magnification":30,
+      "observation":"Two narrow vertical holes stay within the surface glaze.",
+      "captions":{
+        "en":"Two pointed holes appear in the blue copper enamel.",
+        "fr":"Deux trous d’épingle percent l’émail bleu sur cuivre.",
+        "zh":"蓝色铜胎珐琅中两处细针孔，孔缘无隆起。"
+      }
+    },
+    {
+      "plate":"PLATE-BLOW-03","image_ref":"SCOPE-B03","firing_batch":"KILN-APR13",
+      "defect":"BLOW","depth_microns":190,"magnification":18,
+      "observation":"A dark depression has a raised rim across the exposed steel sample.",
+      "captions":{
+        "en":"Deep raised-rim depression on the steel test plate.",
+        "fr":"Cratère profond à rebord soulevé sur l’acier.",
+        "zh":"钢胎标本见深凹坑，边缘形成明显隆缘。"
+      }
+    },
+    {
+      "plate":"PLATE-FLAKE-07","image_ref":"SCOPE-F07","firing_batch":"KILN-APR13",
+      "defect":"FLAKE","depth_microns":5,"magnification":15,
+      "observation":"Parallel shards lift from the silver base during cooling.",
+      "captions":{
+        "en":"A thin enamel flake detaches from the cooling silver leaf.",
+        "zh":"银胎降温时表层出现薄片状剥离，露出底面。"
+      }
+    }
+  ]
+}

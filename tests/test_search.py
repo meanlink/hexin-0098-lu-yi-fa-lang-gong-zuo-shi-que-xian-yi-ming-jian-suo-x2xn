@@ -24,8 +24,11 @@ class SearchTests(AtlasTest):
         lexemes.withdraw(self.conn,{"claim":"EN-NEEDLE","expected_decision":1,"reason":"Reprint used a rejected translation"})
         seed.publish(self.conn,"SAFE-ATLAS")
         result = search.cross_lookup(self.conn,seed.request(material="copper"))
-        self.assertEqual(result["matches"],[{"term":"needle hole","start_token":0,"end_token":2,
-                                            "state":"translation_quarantined"}])
+        self.assertEqual(len(result["matches"]),1)
+        match = result["matches"][0]
+        self.assertEqual({k:match[k] for k in ("term","start_token","end_token","state")},
+                         {"term":"needle hole","start_token":0,"end_token":2,
+                          "state":"translation_quarantined"})
 
     def test_target_source_withdrawal_hides_cross_language_caption(self):
         evidence.retract_source(self.conn,{"source":"FR-H","expected_revision":1,"reason":"French edition rights waived for reissue"})

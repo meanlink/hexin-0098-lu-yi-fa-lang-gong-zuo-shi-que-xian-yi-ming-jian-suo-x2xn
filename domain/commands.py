@@ -1,5 +1,5 @@
 """Command dispatch for the enamel atlas workshop."""
-from domain import editions, evidence, lexemes, search, specimens, taxonomy
+from domain import editions, evidence, lexemes, reconciliation, search, specimens, taxonomy
 
 EVERYONE = ("viewer","operator","admin")
 CURATORS = ("operator","admin")
@@ -29,12 +29,15 @@ OPERATIONS = {
     "publish-lexicon":(editions.publish,AUTHORITY),
     "lexicon-history":(editions.release_history,EVERYONE),
     "lexicon-review-queue":(editions.review_flags,CURATORS),
+    "reconciliation-ledger":(reconciliation.review_ledger,CURATORS),
     "cross-language-search":(search.cross_lookup,EVERYONE),
+    "cross-language-batch":(search.batch_lookup,EVERYONE),
 }
 
 NO_REPLAY = frozenset({
     "inspect-defect","browse-defects","compare-observations","inspect-specimen","inspect-hypotheses",
-    "check-alignment","alignment-lineage","review-lexicon","lexicon-history","cross-language-search","lexicon-review-queue",
+    "check-alignment","alignment-lineage","review-lexicon","lexicon-history","cross-language-search",
+    "cross-language-batch","lexicon-review-queue","reconciliation-ledger",
 })
 
 worker_once = editions.monitor_release

@@ -59,5 +59,7 @@ def observed_day(body,key):
 
 
 def lex_tokens(value):
+    # Consecutive Han characters stay in one run so a full microscopy sentence
+    # (e.g. "\u94dc\u80ce\u4e0a\u7684\u9488\u5b54") can be matched by a shorter term through substring scan.
     folded = unicodedata.normalize("NFKC",value).casefold()
-    return tuple(re.findall(r"[\u3400-\u9fff]|[^\W_\u3400-\u9fff]+",folded,re.UNICODE))
+    return tuple(re.findall(r"[\u3400-\u9fff]+|[^\W_\u3400-\u9fff]+",folded,re.UNICODE))
